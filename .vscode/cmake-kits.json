@@ -1,0 +1,244 @@
+[
+  {
+    "name": "Qt-5.15.2-mingw81_32-i386",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\5.15.2\\mingw81_32",
+      "PATH": "C:\\Qt\\5.15.2\\mingw81_32\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja;C:\\Qt\\Tools\\mingw1310_64\\bin"
+    },
+    "compilers": {
+      "C": "C:\\Qt\\Tools\\mingw1310_64\\bin\\gcc.exe",
+      "CXX": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe"
+    }
+  },
+  {
+    "name": "Qt-5.15.2-msvc2019-i386_Clang_20.1.8_(MSVC_CLI)_x86_for_MSVC_18.6.11806.211_(VSCommunity_2026_Release)",
+    "visualStudio": "115fff9e",
+    "visualStudioArchitecture": "x86",
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "compilers": {
+      "C": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\bin\\clang-cl.exe",
+      "CXX": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\bin\\clang-cl.exe"
+    },
+    "isTrusted": true,
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\5.15.2\\msvc2019",
+      "PATH": "C:\\Qt\\5.15.2\\msvc2019\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    }
+  },
+  {
+    "name": "Qt-5.15.2-msvc2019-i386_VSCommunity_2026_Release_x86",
+    "visualStudio": "115fff9e",
+    "visualStudioArchitecture": "x86",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\5.15.2\\msvc2019",
+      "PATH": "C:\\Qt\\5.15.2\\msvc2019\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    }
+  },
+  {
+    "name": "Qt-6.11.0-android_arm64_v8a",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\android_arm64_v8a",
+      "PATH": "C:\\Qt\\6.11.0\\android_arm64_v8a\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\android_arm64_v8a\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-android_armv7",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\android_armv7",
+      "PATH": "C:\\Qt\\6.11.0\\android_armv7\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\android_armv7\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-android_x86",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\android_x86",
+      "PATH": "C:\\Qt\\6.11.0\\android_x86\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\android_x86\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-android_x86_64",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\android_x86_64",
+      "PATH": "C:\\Qt\\6.11.0\\android_x86_64\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\android_x86_64\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-llvm-mingw_64-x86_64",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\llvm-mingw_64",
+      "PATH": "C:\\Qt\\6.11.0\\llvm-mingw_64\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\llvm-mingw_64\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-mingw_64",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\mingw_64",
+      "PATH": "C:\\Qt\\6.11.0\\mingw_64\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja;C:\\Qt\\Tools\\mingw1310_64\\bin"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\mingw_64\\lib\\cmake\\Qt6\\qt.toolchain.cmake",
+    "compilers": {
+      "C": "C:\\Qt\\Tools\\mingw1310_64\\bin\\gcc.exe",
+      "CXX": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe"
+    }
+  },
+  {
+    "name": "Qt-6.11.0-msvc2022_64-x86_64_Clang_20.1.8_(MSVC_CLI)_amd64_for_MSVC_18.6.11806.211_(VSCommunity_2026_Release)",
+    "visualStudio": "115fff9e",
+    "visualStudioArchitecture": "x64",
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "compilers": {
+      "C": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang-cl.exe",
+      "CXX": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang-cl.exe"
+    },
+    "isTrusted": true,
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\msvc2022_64",
+      "PATH": "C:\\Qt\\6.11.0\\msvc2022_64\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\msvc2022_64\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-msvc2022_64-x86_64_VSCommunity_2026_Release_amd64",
+    "visualStudio": "115fff9e",
+    "visualStudioArchitecture": "x64",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\msvc2022_64",
+      "PATH": "C:\\Qt\\6.11.0\\msvc2022_64\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\msvc2022_64\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-wasm_multithread",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\wasm_multithread",
+      "PATH": "C:\\Qt\\6.11.0\\wasm_multithread\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\wasm_multithread\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  },
+  {
+    "name": "Qt-6.11.0-wasm_singlethread",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Qt\\6.11.0\\wasm_singlethread",
+      "PATH": "C:\\Qt\\6.11.0\\wasm_singlethread\\bin;${env:PATH};C:\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Qt\\6.11.0\\wasm_singlethread\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  }
+]

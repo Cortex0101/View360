@@ -7,11 +7,8 @@
 			"command": "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
 			"args": [
 				"--build",
-				"${command:cmake.buildDirectory}",
-				"--target",
-				"appView360",
-				"--config",
-				"Debug"
+				"--preset",
+				"qt-6.11-msvc2022-x64-debug"
 			],
 			"group": "build",
 			"problemMatcher": "$msCompile"

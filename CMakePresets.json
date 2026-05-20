@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "qt-6.11-msvc2022-x64-debug",
+      "displayName": "Qt 6.11 MSVC 2022 x64 Debug",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/builds/Qt-6.11.0-msvc2022_64-x64/Debug",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.11.0/msvc2022_64",
+        "QT_QML_GENERATE_QMLLS_INI": "ON"
+      },
+      "environment": {
+        "VSCODE_QT_INSTALLATION": "C:/Qt/6.11.0/msvc2022_64",
+        "PATH": "C:/Qt/6.11.0/msvc2022_64/bin;$penv{PATH}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "qt-6.11-msvc2022-x64-debug",
+      "displayName": "Build appView360 with Qt 6.11 MSVC 2022 x64 Debug",
+      "configurePreset": "qt-6.11-msvc2022-x64-debug",
+      "configuration": "Debug",
+      "targets": [
+        "appView360"
+      ]
+    }
+  ]
+}

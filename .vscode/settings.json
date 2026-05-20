@@ -1,0 +1,19 @@
+{
+    "cmake.options.statusBarVisibility": "visible",
+    "cmake.useCMakePresets": "always",
+    "cmake.buildDirectory": "${workspaceFolder}\\builds\\${buildKit}\\${buildType}",
+    "cmake.configureSettings": {
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.11.0/msvc2022_64",
+        "QT_QML_GENERATE_QMLLS_INI": "ON"
+    },
+    "cmake.configureEnvironment": {
+        "VSCODE_QT_INSTALLATION": "C:/Qt/6.11.0/msvc2022_64",
+        "PATH": "C:/Qt/6.11.0/msvc2022_64/bin;${env:PATH}"
+    },
+    "qt-core.qtInstallationRoot": "C:/Qt",
+    "qt-qml.qmlls.customExePath": "C:/Qt/6.11.0/msvc2022_64/bin/qmlls.exe",
+    "qt-qml.qmlls.additionalImportPaths": [
+        "C:/Qt/6.11.0/msvc2022_64/qml",
+        "${workspaceFolder}/qml"
+    ]
+}

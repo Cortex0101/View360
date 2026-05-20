@@ -5,11 +5,20 @@
             "name": "Debug appView360",
             "type": "cppvsdbg",
             "request": "launch",
-            "program": "${command:cmake.launchTargetPath}",
+            "program": "${workspaceFolder}/builds/Qt-6.11.0-msvc2022_64-x64/Debug/Debug/appView360.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
-            "environment": [],
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/Qt/6.11.0/msvc2022_64/bin;${env:PATH}"
+                },
+                {
+                    "name": "QML_IMPORT_PATH",
+                    "value": "C:/Qt/6.11.0/msvc2022_64/qml;${workspaceFolder}/qml"
+                }
+            ],
             "console": "internalConsole",
             "preLaunchTask": "CMake: build appView360"
         }
