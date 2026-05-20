@@ -1,14 +1,14 @@
 import QtQuick
 import QtQuick.Controls
-import "components"
 
 ApplicationWindow {
     width: 640
     height: 480
     visible: true
-    title: qsTr("Hello World")
+    title: qsTr("View360")
 
-    TestText {
-        anchors.centerIn: parent
+    Loader {
+        anchors.fill: parent
+        source: "pages/CameraPage.qml"
     }
 }

@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 6.11 REQUIRED COMPONENTS Quick QuickControls2)
+find_package(Qt6 6.11 REQUIRED COMPONENTS Quick QuickControls2 Multimedia)
 
 qt_standard_project_setup(REQUIRES 6.11)
 
@@ -26,6 +26,7 @@ target_link_libraries(appView360
     PRIVATE
         Qt6::Quick
         Qt6::QuickControls2
+        Qt6::Multimedia
 )
 
 if(MSVC)
