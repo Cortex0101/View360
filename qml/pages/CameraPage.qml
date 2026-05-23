@@ -7,6 +7,7 @@ import QtMultimedia
 
 Page {
 	id: root
+	required property var avmController
 
 	padding: 12
 
@@ -14,30 +15,15 @@ Page {
 		id: mediaDevices
 	}
 
-	ListModel {
-		id: cameraOptionsModel
-	}
-
 	readonly property int preferredPixelCount: 640 * 480
 
-	function refreshCameraOptions() {
-		cameraOptionsModel.clear()
-		cameraOptionsModel.append({
-			"description": qsTr("No camera"),
-			"deviceIndex": -1
-		})
-
-		for (let deviceIndex = 0; deviceIndex < mediaDevices.videoInputs.length; ++deviceIndex) {
-			cameraOptionsModel.append({
-				"description": mediaDevices.videoInputs[deviceIndex].description,
-				"deviceIndex": deviceIndex
-			})
-		}
+	function selectorIndexForRole(roleIndex) {
+		return root.avmController.selectedCameraIndexForRole(roleIndex) + 1
 	}
 
 	function preferredCameraFormat(cameraDevice) {
 		if (!cameraDevice || !cameraDevice.videoFormats || cameraDevice.videoFormats.length === 0)
-			return null                               
+			return null
 
 		let smallestFormat = cameraDevice.videoFormats[0]
 		let preferredFormat = null
@@ -56,112 +42,131 @@ Page {
 			}
 		}
 
-        console.log(`Camera ${cameraDevice.description}: selected format ${preferredFormat.resolution.width}x${preferredFormat.resolution.height}, preferred area ${preferredArea}, smallest format ${smallestFormat.resolution.width}x${smallestFormat.resolution.height}`)
-
-		return preferredFormat !== null ? preferredFormat : smallestFormat
+		const selectedFormat = preferredFormat !== null ? preferredFormat : smallestFormat
+		return selectedFormat
 	}
 
-	Component.onCompleted: refreshCameraOptions()
-
-	Connections {
-		target: mediaDevices
-
-		function onVideoInputsChanged() {
-			root.refreshCameraOptions()
-		}
-	}
-
-	GridLayout {
+	ColumnLayout {
 		anchors.fill: parent
-		columns: 2
-		rowSpacing: 12
-		columnSpacing: 12
+		spacing: 12
 
-		Repeater {
-			model: 4
+		Label {
+			Layout.fillWidth: true
+			text: qsTr("Assign each live preview to a logical role. These assignments are shared with calibration and 360 view.")
+			wrapMode: Text.WordWrap
+		}
 
-			Rectangle {
-				id: cameraTile
+		Label {
+			Layout.fillWidth: true
+			text: root.avmController.deviceAssignmentSummary
+			color: "#CBD5E1"
+			wrapMode: Text.WordWrap
+		}
 
-				required property int index
-				readonly property int selectedDeviceIndex: cameraSelector.currentIndex >= 0
-					&& cameraSelector.currentIndex < cameraOptionsModel.count
-					? cameraOptionsModel.get(cameraSelector.currentIndex).deviceIndex
-					: -1
-				readonly property var selectedCameraDevice: selectedDeviceIndex >= 0
-					&& selectedDeviceIndex < mediaDevices.videoInputs.length
-					? mediaDevices.videoInputs[selectedDeviceIndex]
-					: null
-				readonly property var selectedCameraFormat: root.preferredCameraFormat(selectedCameraDevice)
+		GridLayout {
+			Layout.fillWidth: true
+			Layout.fillHeight: true
+			columns: 2
+			rowSpacing: 12
+			columnSpacing: 12
 
-				Layout.fillWidth: true
-				Layout.fillHeight: true
-				Layout.minimumWidth: 220
-				Layout.minimumHeight: 160
-				color: "#111827"
-				border.color: camera.active ? "#22c55e" : "#334155"
-				radius: 6
-
-				CaptureSession {
-					camera: Camera {
-						id: camera
-
-						cameraDevice: cameraTile.selectedCameraDevice
-						cameraFormat: cameraTile.selectedCameraFormat
-						active: cameraTile.selectedCameraDevice !== null
-					}
-					videoOutput: videoOutput
-				}
-
-				VideoOutput {
-					id: videoOutput
-
-					anchors.fill: parent
-					anchors.margins: 1
-					fillMode: VideoOutput.PreserveAspectCrop
-				}
+			Repeater {
+				model: 4
 
 				Rectangle {
-					anchors.left: parent.left
-					anchors.right: parent.right
-					anchors.bottom: parent.bottom
-					height: controlsLayout.implicitHeight + 16
-					color: "#CC020617"
+					id: cameraTile
 
-					RowLayout {
-						id: controlsLayout
+					required property int index
+					readonly property int selectedDeviceIndex: cameraSelector.currentIndex - 1
+					readonly property var selectedCameraDevice: selectedDeviceIndex >= 0
+						&& selectedDeviceIndex < mediaDevices.videoInputs.length
+						? mediaDevices.videoInputs[selectedDeviceIndex]
+						: null
+					readonly property var selectedCameraFormat: root.preferredCameraFormat(selectedCameraDevice)
+
+					Layout.fillWidth: true
+					Layout.fillHeight: true
+					Layout.minimumWidth: 220
+					Layout.minimumHeight: 160
+					color: "#111827"
+					border.color: camera.active ? "#22c55e" : "#334155"
+					radius: 6
+
+					CaptureSession {
+						camera: Camera {
+							id: camera
+
+							cameraDevice: cameraTile.selectedCameraDevice
+							cameraFormat: cameraTile.selectedCameraFormat
+							active: cameraTile.selectedCameraDevice !== null
+						}
+						videoOutput: videoOutput
+					}
+
+					VideoOutput {
+						id: videoOutput
 
 						anchors.fill: parent
-						anchors.margins: 8
-						spacing: 8
+						anchors.margins: 1
+						fillMode: VideoOutput.PreserveAspectCrop
+					}
 
-						Label {
-							Layout.alignment: Qt.AlignVCenter
-							text: qsTr("View %1").arg(cameraTile.index + 1)
-							color: "white"
-							font.bold: true
-						}
+					Rectangle {
+						anchors.left: parent.left
+						anchors.right: parent.right
+						anchors.bottom: parent.bottom
+						height: controlsLayout.implicitHeight + 16
+						color: "#CC020617"
 
-						ComboBox {
-							id: cameraSelector
+						RowLayout {
+							id: controlsLayout
 
-							Layout.fillWidth: true
-							model: cameraOptionsModel
-							textRole: "description"
-							currentIndex: 0
-							enabled: count > 1
-							displayText: currentText
+							anchors.fill: parent
+							anchors.margins: 8
+							spacing: 8
+
+							Label {
+								Layout.alignment: Qt.AlignVCenter
+								text: root.avmController.roleName(cameraTile.index)
+								color: "white"
+								font.bold: true
+							}
+
+							ComboBox {
+								id: cameraSelector
+
+								Layout.fillWidth: true
+								model: [qsTr("No camera")].concat(root.avmController.availableCameraDescriptions)
+								enabled: count > 1
+								displayText: currentText
+
+								Component.onCompleted: currentIndex = root.selectorIndexForRole(cameraTile.index)
+
+								onActivated: root.avmController.setSelectedCameraIndexForRole(cameraTile.index, currentIndex - 1)
+							}
 						}
 					}
-				}
 
-				Label {
-					anchors.centerIn: parent
-					visible: cameraTile.selectedCameraDevice === null
-					text: mediaDevices.videoInputs.length > 0
-						? qsTr("Select a camera")
-						: qsTr("No USB cameras found")
-					color: "#CBD5E1"
+					Label {
+						anchors.centerIn: parent
+						visible: cameraTile.selectedCameraDevice === null
+						text: mediaDevices.videoInputs.length > 0
+							? qsTr("Assign a camera to %1").arg(root.avmController.roleName(cameraTile.index))
+							: qsTr("No USB cameras found")
+						color: "#CBD5E1"
+					}
+
+					Connections {
+						target: root.avmController
+
+						function onAssignmentsChanged() {
+							cameraSelector.currentIndex = root.selectorIndexForRole(cameraTile.index)
+						}
+
+						function onCamerasChanged() {
+							cameraSelector.currentIndex = root.selectorIndexForRole(cameraTile.index)
+						}
+					}
 				}
 			}
 		}

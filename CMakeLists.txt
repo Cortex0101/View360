@@ -11,13 +11,24 @@ if(NOT OpenCV_DIR AND EXISTS "${VIEW360_OPENCV_DIR}/OpenCVConfig.cmake")
     set(OpenCV_DIR "${VIEW360_OPENCV_DIR}" CACHE PATH "Path to the OpenCV package config" FORCE)
 endif()
 
-find_package(Qt6 6.11 REQUIRED COMPONENTS Quick QuickControls2 Multimedia)
+find_package(Qt6 6.11 REQUIRED COMPONENTS Core Quick QuickControls2 Multimedia)
 find_package(OpenCV REQUIRED CONFIG)
 
 qt_standard_project_setup(REQUIRES 6.11)
 
 qt_add_executable(appView360
     src/main.cpp
+    src/avm/AvmController.cpp
+    src/avm/AvmController.h
+    src/avm/AvmStitcher.cpp
+    src/avm/AvmStitcher.h
+    src/avm/AvmTypes.h
+    src/avm/CameraFeed.cpp
+    src/avm/CameraFeed.h
+    src/avm/FisheyeUndistorter.cpp
+    src/avm/FisheyeUndistorter.h
+    src/avm/ImageConversion.cpp
+    src/avm/ImageConversion.h
     ressources/qml.qrc
 )
 
@@ -30,6 +41,7 @@ set_target_properties(appView360 PROPERTIES
 
 target_link_libraries(appView360
     PRIVATE
+        Qt6::Core
         Qt6::Quick
         Qt6::QuickControls2
         Qt6::Multimedia

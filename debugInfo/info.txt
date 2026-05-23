@@ -1,0 +1,178 @@
+View360 debug output
+Generated 2026-05-23T15:50:09
+Calibration file: C:/dev/projects/VSCode/360View/View360/calibration/view360_calibration.txt
+Image space: undistorted/fisheye-corrected frames
+Fisheye model: per-role OpenCV calibration when available, demo polynomial fallback otherwise
+Point order: left_square_bottom_left left_square_top_left left_square_bottom_right left_square_top_right right_square_bottom_left right_square_top_left right_square_bottom_right right_square_top_right
+Canvas: 900x1200
+Blend mask: convex hull of each role's 8 target points with soft edge
+
+Role Front
+Camera index: 1
+Camera description: usb-webcam
+Camera id: \\?\usb#vid_2bc5&pid_0529&mi_00#8&21035883&0&0000#{e5323777-f976-4f5b-9b55-b94699c46e44}\global
+Fisheye model: OpenCV fisheye calibration
+Original image: front_orig.png 640x480 channels=3 type=16
+Undistorted image: front_undistorted.png 640x480 channels=3 type=16
+Undistorted points image: front_undistorted_points.png
+Bird image: front_bird.png 900x1200 channels=3 type=16
+Bird points image: front_bird_points.png
+Normalized source points:
+  1: 0.193181818182 0.578512396694
+  2: 0.20867768595 0.438016528926
+  3: 0.292355371901 0.578512396694
+  4: 0.303202479339 0.440082644628
+  5: 0.672004132231 0.545454545455
+  6: 0.650309917355 0.409090909091
+  7: 0.758780991736 0.53305785124
+  8: 0.732438016529 0.402892561983
+Pixel source points:
+  1: 123.636363636 277.685950413
+  2: 133.553719008 210.247933884
+  3: 187.107438017 277.685950413
+  4: 194.049586777 211.239669421
+  5: 430.082644628 261.818181818
+  6: 416.198347107 196.363636364
+  7: 485.619834711 255.867768595
+  8: 468.760330579 193.388429752
+Target points:
+  1: 180 285
+  2: 180 195
+  3: 270 285
+  4: 270 195
+  5: 630 285
+  6: 630 195
+  7: 720 285
+  8: 720 195
+Homography:
+  [1.97489593407, 0.622196899755, -157.503221522]
+  [0.0617495216032, 2.22456528775, -219.897603445]
+  [-0.000187904979618, 0.001666561133, 1]
+
+Role Right
+Camera index: 3
+Camera description: usb-webcam
+Camera id: \\?\usb#vid_2bc5&pid_0529&mi_00#8&2453ce1f&0&0000#{e5323777-f976-4f5b-9b55-b94699c46e44}\global
+Fisheye model: OpenCV fisheye calibration
+Original image: right_orig.png 640x480 channels=3 type=16
+Undistorted image: right_undistorted.png 640x480 channels=3 type=16
+Undistorted points image: right_undistorted_points.png
+Bird image: right_bird.png 900x1200 channels=3 type=16
+Bird points image: right_bird_points.png
+Normalized source points:
+  1: 0.00103305785124 0.760330578512
+  2: 0.0444214876033 0.586776859504
+  3: 0.101756198347 0.77479338843
+  4: 0.145144628099 0.597107438017
+  5: 0.864152892562 0.778925619835
+  6: 0.82076446281 0.603305785124
+  7: 0.963326446281 0.785123966942
+  8: 0.912190082645 0.603305785124
+Pixel source points:
+  1: 0.661157024794 364.958677686
+  2: 28.4297520661 281.652892562
+  3: 65.1239669421 371.900826446
+  4: 92.8925619834 286.611570248
+  5: 553.05785124 373.884297521
+  6: 525.289256198 289.58677686
+  7: 616.52892562 376.859504132
+  8: 583.801652893 289.58677686
+Target points:
+  1: 630 195
+  2: 720 195
+  3: 630 285
+  4: 720 285
+  5: 630 915
+  6: 720 915
+  7: 630 1005
+  8: 720 1005
+Homography:
+  [-0.0669102237227, -0.304521956424, 1245.52038717]
+  [2.22464023103, 1.25828317511, -106.804053919]
+  [-0.000131609359428, 0.00216392587753, 1]
+
+Role Back
+Camera index: 4
+Camera description: usb-webcam
+Camera id: \\?\usb#vid_2bc5&pid_0529&mi_00#8&e49a7de&0&0000#{e5323777-f976-4f5b-9b55-b94699c46e44}\global
+Fisheye model: OpenCV fisheye calibration
+Original image: back_orig.png 640x480 channels=3 type=16
+Undistorted image: back_undistorted.png 640x480 channels=3 type=16
+Undistorted points image: back_undistorted_points.png
+Bird image: back_bird.png 900x1200 channels=3 type=16
+Bird points image: back_bird_points.png
+Normalized source points:
+  1: 0.224173553719 0.671487603306
+  2: 0.253615702479 0.530991735537
+  3: 0.318698347107 0.667355371901
+  4: 0.335743801653 0.526859504132
+  5: 0.698347107438 0.669421487603
+  6: 0.675103305785 0.52479338843
+  7: 0.794421487603 0.667355371901
+  8: 0.763429752066 0.530991735537
+Pixel source points:
+  1: 143.47107438 322.314049587
+  2: 162.314049587 254.876033058
+  3: 203.966942148 320.330578512
+  4: 214.876033058 252.892561983
+  5: 446.94214876 321.322314049
+  6: 432.066115702 251.900826446
+  7: 508.429752066 320.330578512
+  8: 488.595041322 254.876033058
+Target points:
+  1: 720 915
+  2: 720 1005
+  3: 630 915
+  4: 630 1005
+  5: 270 915
+  6: 270 1005
+  7: 180 915
+  8: 180 1005
+Homography:
+  [-3.07138991679, 1.55544532327, 1447.82360722]
+  [0.118035978441, 0.537912121364, 1722.91213091]
+  [0.000128332504978, 0.00333817590585, 1]
+
+Role Left
+Camera index: 2
+Camera description: usb-webcam
+Camera id: \\?\usb#vid_2bc5&pid_0529&mi_00#7&1b02f136&0&0000#{e5323777-f976-4f5b-9b55-b94699c46e44}\global
+Fisheye model: OpenCV fisheye calibration
+Original image: left_orig.png 640x480 channels=3 type=16
+Undistorted image: left_undistorted.png 640x480 channels=3 type=16
+Undistorted points image: left_undistorted_points.png
+Bird image: left_bird.png 900x1200 channels=3 type=16
+Bird points image: left_bird_points.png
+Normalized source points:
+  1: 0.014979338843 0.76652892562
+  2: 0.0459710743802 0.597107438017
+  3: 0.0940082644628 0.778925619835
+  4: 0.131198347107 0.588842975207
+  5: 0.888946280992 0.756198347107
+  6: 0.851756198347 0.576446280992
+  7: 0.966425619835 0.743801652893
+  8: 0.926136363636 0.578512396694
+Pixel source points:
+  1: 9.58677685952 367.933884298
+  2: 29.4214876033 286.611570248
+  3: 60.1652892562 373.884297521
+  4: 83.9669421485 282.644628099
+  5: 568.925619835 362.975206611
+  6: 545.123966942 276.694214876
+  7: 618.512396694 357.024793389
+  8: 592.727272727 277.685950413
+Target points:
+  1: 270 1005
+  2: 180 1005
+  3: 270 915
+  4: 180 915
+  5: 270 285
+  6: 180 285
+  7: 270 195
+  8: 180 195
+Homography:
+  [0.00855930641532, 1.91364993775, -286.323622017]
+  [-2.03536025893, 0.98004262239, 1216.82797175]
+  [-7.97612385371e-05, 0.00154716784637, 1]
+
+Result image: result.png 900x1200 channels=3 type=16

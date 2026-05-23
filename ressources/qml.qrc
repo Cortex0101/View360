@@ -4,6 +4,8 @@
 
         <file alias="qml/Main.qml">../qml/Main.qml</file>
         <file alias="qml/components/TestText.qml">../qml/components/TestText.qml</file>
+        <file alias="qml/pages/CalibrationPage.qml">../qml/pages/CalibrationPage.qml</file>
         <file alias="qml/pages/CameraPage.qml">../qml/pages/CameraPage.qml</file>
+        <file alias="qml/pages/View360Page.qml">../qml/pages/View360Page.qml</file>
     </qresource>
 </RCC>
