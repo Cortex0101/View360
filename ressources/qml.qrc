@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file alias="qtquickcontrols2.conf">../qtquickcontrols2.conf</file>
+        <file alias="art/su7.png">../ressources/su7.png</file>
 
         <file alias="qml/Main.qml">../qml/Main.qml</file>
         <file alias="qml/components/TestText.qml">../qml/components/TestText.qml</file>

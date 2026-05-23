@@ -5,11 +5,14 @@
 #include "../avm/ImageConversion.h"
 
 #include <QCameraDevice>
+#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QTextStream>
 
 #include <opencv2/imgproc.hpp>
+
+#include <future>
 
 namespace {
 
@@ -46,6 +49,66 @@ cv::Mat matFromValues(const QStringList &parts, int offset, int rows, int column
     return matrix;
 }
 
+struct ProcessedRoleFrame {
+    cv::Mat birdView;
+    QString error;
+#ifdef ENABLE_PROFILE_DEBUG
+    double convertMs = 0.0;
+    double undistortMs = 0.0;
+    double homographyMs = 0.0;
+    double warpMs = 0.0;
+#endif
+};
+
+#ifdef ENABLE_PROFILE_DEBUG
+double elapsedMs(const QElapsedTimer &timer)
+{
+    return static_cast<double>(timer.nsecsElapsed()) / 1000000.0;
+}
+#endif
+
+bool buildFusedUndistortWarpMaps(const cv::Mat &homography, const cv::Rect &bounds, const cv::Mat &undistortMapX, const cv::Mat &undistortMapY, cv::Mat &fusedMapX, cv::Mat &fusedMapY)
+{
+    if (homography.empty() || bounds.empty() || undistortMapX.empty() || undistortMapY.empty())
+        return false;
+
+    cv::Mat inverseHomography;
+    if (!cv::invert(homography, inverseHomography))
+        return false;
+
+    inverseHomography.convertTo(inverseHomography, CV_64F);
+
+    cv::Mat undistortedX(bounds.size(), CV_32FC1);
+    cv::Mat undistortedY(bounds.size(), CV_32FC1);
+    for (int y = 0; y < bounds.height; ++y) {
+        float *rowX = undistortedX.ptr<float>(y);
+        float *rowY = undistortedY.ptr<float>(y);
+        const double birdY = static_cast<double>(bounds.y + y);
+        for (int x = 0; x < bounds.width; ++x) {
+            const double birdX = static_cast<double>(bounds.x + x);
+            const double denominator = inverseHomography.at<double>(2, 0) * birdX
+                + inverseHomography.at<double>(2, 1) * birdY
+                + inverseHomography.at<double>(2, 2);
+            if (std::abs(denominator) < 1.0e-9) {
+                rowX[x] = -1.0f;
+                rowY[x] = -1.0f;
+                continue;
+            }
+
+            rowX[x] = static_cast<float>((inverseHomography.at<double>(0, 0) * birdX
+                + inverseHomography.at<double>(0, 1) * birdY
+                + inverseHomography.at<double>(0, 2)) / denominator);
+            rowY[x] = static_cast<float>((inverseHomography.at<double>(1, 0) * birdX
+                + inverseHomography.at<double>(1, 1) * birdY
+                + inverseHomography.at<double>(1, 2)) / denominator);
+        }
+    }
+
+    cv::remap(undistortMapX, fusedMapX, undistortedX, undistortedY, cv::INTER_LINEAR, cv::BORDER_CONSTANT, cv::Scalar(-1.0f));
+    cv::remap(undistortMapY, fusedMapY, undistortedX, undistortedY, cv::INTER_LINEAR, cv::BORDER_CONSTANT, cv::Scalar(-1.0f));
+    return true;
+}
+
 } // namespace
 
 LiveStitchController::LiveStitchController(QObject *parent)
@@ -76,6 +139,11 @@ double LiveStitchController::fps() const
     return m_fps;
 }
 
+QString LiveStitchController::profileSummary() const
+{
+    return m_profileSummary;
+}
+
 QImage LiveStitchController::currentFrame() const
 {
     return m_currentFrame;
@@ -94,6 +162,12 @@ void LiveStitchController::start()
 
     m_framesSinceFpsUpdate = 0;
     m_fps = 0.0;
+#ifdef ENABLE_PROFILE_DEBUG
+    m_profileTotals = {};
+    m_profileFrameCount = 0;
+    m_profileSummary.clear();
+    emit profileSummaryChanged();
+#endif
     m_fpsTimer.restart();
     setRunning(true);
     setStatus(QStringLiteral("Running live stitch."));
@@ -130,6 +204,8 @@ bool LiveStitchController::loadCalibration()
     }
     for (cv::Size &size : m_homographySizes)
         size = {};
+    for (LiveWarpCache &cache : m_liveWarpCaches)
+        cache = {};
 
     QTextStream stream(&file);
     if (stream.readLine().trimmed() != QStringLiteral("View360Calibration 3")) {
@@ -257,43 +333,138 @@ void LiveStitchController::renderNextFrame()
         return;
 
     m_rendering = true;
-    std::array<cv::Mat, view360::avm::cameraRoleCount()> birdViews;
+#ifdef ENABLE_PROFILE_DEBUG
+    ProfileFrameTimes profileTimes;
+    QElapsedTimer frameTimer;
+    frameTimer.start();
+    QElapsedTimer stageTimer;
+    stageTimer.start();
+#endif
+    std::array<QImage, view360::avm::cameraRoleCount()> frames;
 
     for (int roleIndex = 0; roleIndex < view360::avm::cameraRoleCount(); ++roleIndex) {
-        const QImage frame = m_feeds[roleIndex]->latestFrameImage();
-        if (frame.isNull()) {
+        frames[roleIndex] = m_feeds[roleIndex]->latestFrameImage();
+        if (frames[roleIndex].isNull()) {
             m_rendering = false;
             setStatus(QStringLiteral("Waiting for camera frames..."));
             return;
         }
+    }
+#ifdef ENABLE_PROFILE_DEBUG
+    profileTimes.grabMs = elapsedMs(stageTimer);
+    stageTimer.restart();
+#endif
 
-        const cv::Mat rawFrame = view360::avm::qImageToMat(frame.convertToFormat(QImage::Format_RGB888));
-        const cv::Mat undistortedFrame = m_undistorters[roleIndex].undistort(rawFrame);
-        if (undistortedFrame.empty()) {
-            m_rendering = false;
-            setStatus(QStringLiteral("Could not undistort %1 frame.").arg(roleNames[roleIndex]));
-            return;
-        }
+    std::array<std::future<ProcessedRoleFrame>, view360::avm::cameraRoleCount()> futures;
+    for (int roleIndex = 0; roleIndex < view360::avm::cameraRoleCount(); ++roleIndex) {
+        futures[roleIndex] = std::async(std::launch::async, [this, roleIndex, frame = frames[roleIndex]]() -> ProcessedRoleFrame {
+#ifdef ENABLE_PROFILE_DEBUG
+            ProcessedRoleFrame result;
+            QElapsedTimer roleTimer;
+            roleTimer.start();
+#endif
+            const cv::Mat rawFrame = view360::avm::qImageToMat(frame.convertToFormat(QImage::Format_RGB888));
+#ifdef ENABLE_PROFILE_DEBUG
+            result.convertMs = elapsedMs(roleTimer);
+            roleTimer.restart();
+#endif
+            m_undistorters[roleIndex].prepareMap(rawFrame.size());
+            const cv::Size undistortedSize = m_undistorters[roleIndex].outputSize();
+            if (undistortedSize.empty())
+#ifdef ENABLE_PROFILE_DEBUG
+                return {{}, QStringLiteral("Could not prepare %1 undistort map.").arg(roleNames[roleIndex]), result.convertMs, elapsedMs(roleTimer), 0.0, 0.0};
+#else
+                return {{}, QStringLiteral("Could not prepare %1 undistort map.").arg(roleNames[roleIndex])};
+#endif
+#ifdef ENABLE_PROFILE_DEBUG
+            result.undistortMs = elapsedMs(roleTimer);
+            roleTimer.restart();
+#endif
 
-        view360::avm::CameraCalibration &calibration = m_calibrations[roleIndex];
-        if (m_homographySizes[roleIndex] != undistortedFrame.size() || calibration.homography.empty()) {
-            calibration.imageSize = undistortedFrame.size();
-            calibration.homography = view360::avm::AvmStitcher::computeHomography(static_cast<view360::avm::CameraRole>(roleIndex), calibration);
-            m_homographySizes[roleIndex] = undistortedFrame.size();
-        }
+            view360::avm::CameraCalibration &calibration = m_calibrations[roleIndex];
+            if (m_homographySizes[roleIndex] != undistortedSize || calibration.homography.empty()) {
+                calibration.imageSize = undistortedSize;
+                calibration.homography = view360::avm::AvmStitcher::computeHomography(static_cast<view360::avm::CameraRole>(roleIndex), calibration);
+                m_homographySizes[roleIndex] = undistortedSize;
+                m_liveWarpCaches[roleIndex] = {};
+            }
+#ifdef ENABLE_PROFILE_DEBUG
+            result.homographyMs = elapsedMs(roleTimer);
+            roleTimer.restart();
+#endif
 
-        birdViews[roleIndex] = view360::avm::AvmStitcher::warpCamera(
-            static_cast<view360::avm::CameraRole>(roleIndex), undistortedFrame, calibration.homography);
-        if (birdViews[roleIndex].empty()) {
-            m_rendering = false;
-            setStatus(QStringLiteral("Could not warp %1 frame.").arg(roleNames[roleIndex]));
-            return;
-        }
+            const view360::avm::CameraRole role = static_cast<view360::avm::CameraRole>(roleIndex);
+            LiveWarpCache &cache = m_liveWarpCaches[roleIndex];
+            if (cache.inputSize != rawFrame.size() || cache.fusedMapX.empty() || cache.fusedMapY.empty()) {
+                cache.inputSize = rawFrame.size();
+                cache.bounds = view360::avm::AvmStitcher::targetBounds(role) & cv::Rect(0, 0,
+                    view360::avm::AvmStitcher::birdViewSize(role).width,
+                    view360::avm::AvmStitcher::birdViewSize(role).height);
+                cache.homography = calibration.homography.clone();
+                if (!buildFusedUndistortWarpMaps(cache.homography, cache.bounds, m_undistorters[roleIndex].mapX(), m_undistorters[roleIndex].mapY(), cache.fusedMapX, cache.fusedMapY))
+#ifdef ENABLE_PROFILE_DEBUG
+                    return {{}, QStringLiteral("Could not build %1 live remap.").arg(roleNames[roleIndex]), result.convertMs, result.undistortMs, result.homographyMs, elapsedMs(roleTimer)};
+#else
+                    return {{}, QStringLiteral("Could not build %1 live remap.").arg(roleNames[roleIndex])};
+#endif
+            }
+
+            cv::Mat birdView;
+            cv::remap(rawFrame, birdView, cache.fusedMapX, cache.fusedMapY, cv::INTER_LINEAR, cv::BORDER_CONSTANT, cv::Scalar(0, 0, 0));
+            if (birdView.empty())
+#ifdef ENABLE_PROFILE_DEBUG
+                return {{}, QStringLiteral("Could not warp %1 frame.").arg(roleNames[roleIndex]), result.convertMs, result.undistortMs, result.homographyMs, elapsedMs(roleTimer)};
+#else
+                return {{}, QStringLiteral("Could not warp %1 frame.").arg(roleNames[roleIndex])};
+#endif
+
+#ifdef ENABLE_PROFILE_DEBUG
+            result.warpMs = elapsedMs(roleTimer);
+            result.birdView = birdView;
+            return result;
+#else
+            return {birdView, {}};
+#endif
+        });
     }
 
-    const cv::Mat stitched = view360::avm::AvmStitcher::stitch(birdViews);
+    std::array<cv::Mat, view360::avm::cameraRoleCount()> birdViews;
+    for (int roleIndex = 0; roleIndex < view360::avm::cameraRoleCount(); ++roleIndex) {
+        ProcessedRoleFrame processed = futures[roleIndex].get();
+        if (!processed.error.isEmpty()) {
+            m_rendering = false;
+            setStatus(processed.error);
+            return;
+        }
+        birdViews[roleIndex] = processed.birdView;
+#ifdef ENABLE_PROFILE_DEBUG
+        profileTimes.convertMs += processed.convertMs;
+        profileTimes.undistortMs += processed.undistortMs;
+        profileTimes.homographyMs += processed.homographyMs;
+        profileTimes.warpMs += processed.warpMs;
+#endif
+    }
+#ifdef ENABLE_PROFILE_DEBUG
+    profileTimes.cameraWallMs = elapsedMs(stageTimer);
+#endif
+
+#ifdef ENABLE_PROFILE_DEBUG
+    stageTimer.restart();
+#endif
+    const cv::Mat stitched = view360::avm::AvmStitcher::stitchRois(birdViews);
+#ifdef ENABLE_PROFILE_DEBUG
+    profileTimes.stitchMs = elapsedMs(stageTimer);
+#endif
     if (!stitched.empty()) {
+#ifdef ENABLE_PROFILE_DEBUG
+        stageTimer.restart();
+#endif
         m_currentFrame = view360::avm::matToQImage(stitched);
+#ifdef ENABLE_PROFILE_DEBUG
+        profileTimes.qImageMs = elapsedMs(stageTimer);
+        profileTimes.totalMs = elapsedMs(frameTimer);
+        recordProfileFrame(profileTimes);
+#endif
         emit frameReady();
         updateFps();
         setStatus(QStringLiteral("Running live stitch."));
@@ -329,3 +500,51 @@ void LiveStitchController::updateFps()
     m_fpsTimer.restart();
     emit fpsChanged();
 }
+
+#ifdef ENABLE_PROFILE_DEBUG
+void LiveStitchController::recordProfileFrame(const ProfileFrameTimes &times)
+{
+    m_profileTotals.grabMs += times.grabMs;
+    m_profileTotals.convertMs += times.convertMs;
+    m_profileTotals.undistortMs += times.undistortMs;
+    m_profileTotals.homographyMs += times.homographyMs;
+    m_profileTotals.warpMs += times.warpMs;
+    m_profileTotals.cameraWallMs += times.cameraWallMs;
+    m_profileTotals.stitchMs += times.stitchMs;
+    m_profileTotals.qImageMs += times.qImageMs;
+    m_profileTotals.totalMs += times.totalMs;
+    ++m_profileFrameCount;
+
+    constexpr int profileWindowFrames = 30;
+    if (m_profileFrameCount < profileWindowFrames)
+        return;
+
+    ProfileFrameTimes average;
+    const double divisor = static_cast<double>(m_profileFrameCount);
+    average.grabMs = m_profileTotals.grabMs / divisor;
+    average.convertMs = m_profileTotals.convertMs / divisor;
+    average.undistortMs = m_profileTotals.undistortMs / divisor;
+    average.homographyMs = m_profileTotals.homographyMs / divisor;
+    average.warpMs = m_profileTotals.warpMs / divisor;
+    average.cameraWallMs = m_profileTotals.cameraWallMs / divisor;
+    average.stitchMs = m_profileTotals.stitchMs / divisor;
+    average.qImageMs = m_profileTotals.qImageMs / divisor;
+    average.totalMs = m_profileTotals.totalMs / divisor;
+
+    m_profileSummary = QStringLiteral("profile avg ms: grab %1 | camera wall %2 | convert-sum %3 | undistort-sum %4 | homography-sum %5 | warp-sum %6 | stitch %7 | qimage %8 | total %9")
+        .arg(average.grabMs, 0, 'f', 1)
+        .arg(average.cameraWallMs, 0, 'f', 1)
+        .arg(average.convertMs, 0, 'f', 1)
+        .arg(average.undistortMs, 0, 'f', 1)
+        .arg(average.homographyMs, 0, 'f', 1)
+        .arg(average.warpMs, 0, 'f', 1)
+        .arg(average.stitchMs, 0, 'f', 1)
+        .arg(average.qImageMs, 0, 'f', 1)
+        .arg(average.totalMs, 0, 'f', 1);
+    qDebug().noquote() << m_profileSummary;
+    emit profileSummaryChanged();
+
+    m_profileTotals = {};
+    m_profileFrameCount = 0;
+}
+#endif

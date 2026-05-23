@@ -13,6 +13,10 @@ public:
     QString modelName() const;
     void setCalibration(const cv::Size &imageSize, const cv::Mat &cameraMatrix, const cv::Mat &distortionCoefficients);
     void clearCalibration();
+    void prepareMap(const cv::Size &inputSize);
+    cv::Size outputSize() const;
+    const cv::Mat &mapX() const;
+    const cv::Mat &mapY() const;
     cv::Mat undistort(const cv::Mat &image);
 
 private:

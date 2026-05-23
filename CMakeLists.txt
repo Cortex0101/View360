@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTORCC ON)
 
+option(VIEW360_ENABLE_PROFILE_DEBUG "Enable live pipeline profiling instrumentation" ON)
+
 set(VIEW360_OPENCV_DIR "C:/dev/SDK/OpenCV/opencv/build/x64/vc16/lib")
 if(NOT OpenCV_DIR AND EXISTS "${VIEW360_OPENCV_DIR}/OpenCVConfig.cmake")
     set(OpenCV_DIR "${VIEW360_OPENCV_DIR}" CACHE PATH "Path to the OpenCV package config" FORCE)
@@ -80,6 +82,10 @@ target_link_libraries(appView360Live
 
 target_include_directories(appView360 PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_include_directories(appView360Live PRIVATE ${OpenCV_INCLUDE_DIRS})
+
+if(VIEW360_ENABLE_PROFILE_DEBUG)
+    target_compile_definitions(appView360Live PRIVATE ENABLE_PROFILE_DEBUG)
+endif()
 
 if(MSVC)
     target_compile_options(appView360 PRIVATE /FI${CMAKE_CURRENT_SOURCE_DIR}/src/msvc_qt65_compat.h)

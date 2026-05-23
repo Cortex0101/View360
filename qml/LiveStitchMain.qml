@@ -41,6 +41,15 @@ ApplicationWindow {
                     color: "#CBD5E1"
                     elide: Text.ElideRight
                 }
+
+                Label {
+                    visible: LiveStitch.profileSummary.length > 0
+                    text: LiveStitch.profileSummary
+                    color: "#FDE68A"
+                    font.pixelSize: 12
+                    elide: Text.ElideRight
+                    Layout.maximumWidth: root.width * 0.55
+                }
             }
         }
 

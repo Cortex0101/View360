@@ -91,6 +91,26 @@ void FisheyeUndistorter::clearCalibration()
     m_mapY.release();
 }
 
+void FisheyeUndistorter::prepareMap(const cv::Size &inputSize)
+{
+    ensureMap(inputSize);
+}
+
+cv::Size FisheyeUndistorter::outputSize() const
+{
+    return m_outputSize;
+}
+
+const cv::Mat &FisheyeUndistorter::mapX() const
+{
+    return m_mapX;
+}
+
+const cv::Mat &FisheyeUndistorter::mapY() const
+{
+    return m_mapY;
+}
+
 cv::Mat FisheyeUndistorter::undistort(const cv::Mat &image)
 {
     if (image.empty())
