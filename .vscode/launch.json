@@ -12,7 +12,7 @@
             "environment": [
                 {
                     "name": "PATH",
-                    "value": "C:/Qt/6.11.0/msvc2022_64/bin;${env:PATH}"
+                    "value": "C:/dev/SDK/OpenCV/opencv/build/x64/vc16/bin;C:/Qt/6.11.0/msvc2022_64/bin;${env:PATH}"
                 },
                 {
                     "name": "QML_IMPORT_PATH",

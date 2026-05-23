@@ -6,7 +6,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTORCC ON)
 
+set(VIEW360_OPENCV_DIR "C:/dev/SDK/OpenCV/opencv/build/x64/vc16/lib")
+if(NOT OpenCV_DIR AND EXISTS "${VIEW360_OPENCV_DIR}/OpenCVConfig.cmake")
+    set(OpenCV_DIR "${VIEW360_OPENCV_DIR}" CACHE PATH "Path to the OpenCV package config" FORCE)
+endif()
+
 find_package(Qt6 6.11 REQUIRED COMPONENTS Quick QuickControls2 Multimedia)
+find_package(OpenCV REQUIRED CONFIG)
 
 qt_standard_project_setup(REQUIRES 6.11)
 
@@ -27,7 +33,10 @@ target_link_libraries(appView360
         Qt6::Quick
         Qt6::QuickControls2
         Qt6::Multimedia
+        ${OpenCV_LIBS}
 )
+
+target_include_directories(appView360 PRIVATE ${OpenCV_INCLUDE_DIRS})
 
 if(MSVC)
     target_compile_options(appView360 PRIVATE /FI${CMAKE_CURRENT_SOURCE_DIR}/src/msvc_qt65_compat.h)

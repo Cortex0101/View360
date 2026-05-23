@@ -37,7 +37,7 @@ Page {
 
 	function preferredCameraFormat(cameraDevice) {
 		if (!cameraDevice || !cameraDevice.videoFormats || cameraDevice.videoFormats.length === 0)
-			return null
+			return null                               
 
 		let smallestFormat = cameraDevice.videoFormats[0]
 		let preferredFormat = null

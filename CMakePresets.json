@@ -14,11 +14,12 @@
       "binaryDir": "${sourceDir}/builds/Qt-6.11.0-msvc2022_64-x64/Debug",
       "cacheVariables": {
         "CMAKE_PREFIX_PATH": "C:/Qt/6.11.0/msvc2022_64",
+        "OpenCV_DIR": "C:/dev/SDK/OpenCV/opencv/build/x64/vc16/lib",
         "QT_QML_GENERATE_QMLLS_INI": "ON"
       },
       "environment": {
         "VSCODE_QT_INSTALLATION": "C:/Qt/6.11.0/msvc2022_64",
-        "PATH": "C:/Qt/6.11.0/msvc2022_64/bin;$penv{PATH}"
+        "PATH": "C:/dev/SDK/OpenCV/opencv/build/x64/vc16/bin;C:/Qt/6.11.0/msvc2022_64/bin;$penv{PATH}"
       }
     }
   ],
