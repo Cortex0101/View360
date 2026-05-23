@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="qtquickcontrols2.conf">../qtquickcontrols2.conf</file>
+        <file alias="qml/LiveStitchMain.qml">../qml/LiveStitchMain.qml</file>
+    </qresource>
+</RCC>

@@ -8,6 +8,11 @@
 #include <QQmlEngine>
 #include <QUrl>
 
+// To build live.exe
+// & "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe" --build --preset qt-6.11-msvc2022-x64-debug --target appView360Live
+// To run live.exe: $env:PATH = "C:\dev\SDK\OpenCV\opencv\build\x64\vc16\bin;C:\Qt\6.11.0\msvc2022_64\bin;" + $env:PATH; .\builds\Qt-6.11.0-msvc2022_64-x64\Debug\Debug\appView360Live.exe
+// To run normal in debug: F5
+
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);

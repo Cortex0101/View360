@@ -16,10 +16,7 @@ find_package(OpenCV REQUIRED CONFIG)
 
 qt_standard_project_setup(REQUIRES 6.11)
 
-qt_add_executable(appView360
-    src/main.cpp
-    src/avm/AvmController.cpp
-    src/avm/AvmController.h
+set(VIEW360_AVM_SOURCES
     src/avm/AvmStitcher.cpp
     src/avm/AvmStitcher.h
     src/avm/AvmTypes.h
@@ -29,10 +26,34 @@ qt_add_executable(appView360
     src/avm/FisheyeUndistorter.h
     src/avm/ImageConversion.cpp
     src/avm/ImageConversion.h
+)
+
+qt_add_executable(appView360
+    src/main.cpp
+    src/avm/AvmController.cpp
+    src/avm/AvmController.h
+    ${VIEW360_AVM_SOURCES}
     ressources/qml.qrc
 )
 
+qt_add_executable(appView360Live
+    src/live/main_live.cpp
+    src/live/LiveStitchController.cpp
+    src/live/LiveStitchController.h
+    src/live/LiveStitchFrameItem.cpp
+    src/live/LiveStitchFrameItem.h
+    ${VIEW360_AVM_SOURCES}
+    ressources/live_qml.qrc
+)
+
 set_target_properties(appView360 PROPERTIES
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+set_target_properties(appView360Live PROPERTIES
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
@@ -48,14 +69,31 @@ target_link_libraries(appView360
         ${OpenCV_LIBS}
 )
 
+target_link_libraries(appView360Live
+    PRIVATE
+        Qt6::Core
+        Qt6::Quick
+        Qt6::QuickControls2
+        Qt6::Multimedia
+        ${OpenCV_LIBS}
+)
+
 target_include_directories(appView360 PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_include_directories(appView360Live PRIVATE ${OpenCV_INCLUDE_DIRS})
 
 if(MSVC)
     target_compile_options(appView360 PRIVATE /FI${CMAKE_CURRENT_SOURCE_DIR}/src/msvc_qt65_compat.h)
+    target_compile_options(appView360Live PRIVATE /FI${CMAKE_CURRENT_SOURCE_DIR}/src/msvc_qt65_compat.h)
 endif()
 
 include(GNUInstallDirs)
 install(TARGETS appView360
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(TARGETS appView360Live
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
